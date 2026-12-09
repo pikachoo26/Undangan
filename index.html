@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Pernikahan Ryan dan Vanessa</title>
+<meta name="claude:search" content="Website undangan pernikahan berbahasa Indonesia dengan cover, profil mempelai, hitung mundur, jadwal akad dan resepsi, musik latar, perjalanan cinta, dan amplop digital. Tema gelap hijau botani dengan nama bertinta emas. Berisi data contoh yang bisa diganti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Great+Vibes&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: satu kolom sempit seperti kartu undangan, bagian bergantian hijau tua dan kertas. */
+:root{
+  --bg:#0c1512; --bg2:#111e19; --card:#15251f; --green:#183228; --paper:#ece8dc; --ink:#e6e2d6;
+  --gold:#c4a265; --gold-soft:#dcc590; --muted:#9aaba3; --line:rgba(196,162,101,.35); --blush:#22332c;
+  --display:"Great Vibes","Snell Roundhand",cursive; --serif:"Bodoni Moda","Didot",Georgia,serif; --body:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body);color-scheme:dark}
+h1,h2,h3{font-family:var(--display);font-weight:400;font-style:normal;line-height:1.25;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.tag{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.nama{color:#d3b778;padding:0 .08em}
+</style>
+</head>
+<body>
+<div class="tag">Preview, data masih contoh</div>
+
+
+<style>
+.musik{position:fixed;right:16px;bottom:16px;z-index:9;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--green);color:var(--gold);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.musik svg{width:20px;height:20px;fill:currentColor}
+.musik .i-pause{display:none}
+.musik.on .i-pause{display:block}.musik.on .i-play{display:none}
+.musik.on{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(176,141,69,.18)}}
+</style>
+<button class="musik" id="musik" type="button" aria-label="Putar musik">
+  <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+  <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+</button>
+
+<!-- COVER -->
+<style>
+.cover{background:var(--green);color:var(--paper);text-align:center;padding:96px 0 72px;position:relative;overflow:hidden}
+.cover::before,.cover::after{content:"";position:absolute;width:340px;height:340px;border:1px solid var(--line);border-radius:50%}
+.cover::before{top:-170px;left:-120px}.cover::after{bottom:-190px;right:-130px;width:420px;height:420px}
+.cover .wrap{position:relative;z-index:1}
+.cover h1{font-size:clamp(68px,21vw,108px);line-height:1.05;margin:20px 0 8px}
+.nama span{display:flex;align-items:center;justify-content:center;gap:16px;font-size:.5em;line-height:1;-webkit-text-fill-color:var(--gold);margin:12px 0}
+.nama span::before,.nama span::after{content:"";width:44px;height:1px;background:var(--gold);opacity:.7}
+.nama span i{font-style:normal;display:block;transform:translateX(.04em)}
+.cover .date{letter-spacing:.2em;font-size:14px;text-transform:uppercase;margin-top:24px}
+.cover .to{margin:44px auto 0;border:1px solid var(--line);padding:18px 20px;max-width:340px}
+.cover .to small{display:block;opacity:.75;font-size:13px}
+.cover .to b{display:block;font:400 36px/1.3 var(--display);margin:4px 0 12px}
+.btn{display:inline-block;background:var(--gold);color:#17261f;font:600 14px var(--body);letter-spacing:.06em;padding:11px 26px;border:0;border-radius:99px;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+</style>
+<header class="cover" id="atas">
+  <div class="wrap">
+    <p class="eyebrow">Undangan Pernikahan</p>
+    <h1 class="nama">Ryan<span><i>&amp;</i></span>Vanessa</h1>
+    <p class="date">20 · 02 · 2027</p>
+    <div class="to">
+      <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+      <b id="tamu">Nama Tamu</b>
+      <a class="btn" id="buka" href="#mempelai">Buka Undangan</a>
+    </div>
+  </div>
+</header>
+
+<!-- SALAM + AYAT -->
+<style>
+.salam{padding:72px 0;text-align:center}
+.salam h2{font-size:42px;margin-bottom:14px}
+.salam p{color:var(--muted);max-width:46ch;margin:0 auto 14px}
+.salam .ayat{font:italic 400 19px/1.6 var(--serif);color:var(--gold-soft);margin:28px auto 4px;max-width:34ch}
+.salam cite{font-size:13px;color:var(--gold);font-style:normal;letter-spacing:.1em}
+</style>
+<section class="salam"><div class="wrap">
+  <p class="eyebrow">Assalamu'alaikum Wr. Wb.</p>
+  <h2 style="margin-top:12px">Dengan penuh syukur</h2>
+  <p>Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada hari bahagia kami.</p>
+  <p class="ayat">Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan untukmu agar kamu merasa tenteram kepadanya.</p>
+  <cite>QS. Ar-Rum: 21</cite>
+</div></section>
+
+<!-- MEMPELAI -->
+<style>
+.mempelai{background:var(--bg2);padding:72px 0;text-align:center;border-block:1px solid var(--line)}
+.couple{display:grid;gap:56px;margin-top:40px}
+.foto{width:210px;aspect-ratio:3/4;margin:0 auto 40px;border-radius:105px 105px 6px 6px;background:var(--blush);overflow:hidden;display:grid;place-items:center;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:7px}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.foto span{font-size:13px;color:var(--muted)}
+.couple h3{font-size:46px;line-height:1.2}
+.couple p{color:var(--muted);font-size:15px;margin-top:6px}
+.amp{font:400 64px var(--display);color:var(--gold);line-height:1;margin:-20px 0}
+</style>
+<section class="mempelai" id="mempelai"><div class="wrap">
+  <p class="eyebrow">Mempelai</p>
+  <div class="couple">
+    <div>
+      <div class="foto"><img src="foto-ryan.jpg" alt="Foto Ryan Danovan" loading="lazy"></div>
+      <h3 class="nama">Ryan Danovan</h3>
+    </div>
+    <div class="amp">&amp;</div>
+    <div>
+      <div class="foto"><img src="foto-vanessa.jpg" alt="Foto Vanessa Kang" loading="lazy"></div>
+      <h3 class="nama">Vanessa Kang</h3>
+    </div>
+  </div>
+</div></section>
+
+<!-- HITUNG MUNDUR -->
+<style>
+.hitung{background:var(--green);color:var(--paper);padding:64px 0;text-align:center}
+.hitung h2{font-size:40px;margin:10px 0 28px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:0 auto}
+.cd div{border:1px solid var(--line);padding:14px 4px}
+.cd b{display:block;font:400 32px/1 var(--serif);font-variant-numeric:tabular-nums}
+.cd small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+</style>
+<section class="hitung"><div class="wrap">
+  <p class="eyebrow">Menuju Hari Bahagia</p>
+  <h2>Sabtu, 20 Februari 2027</h2>
+  <div class="cd" aria-live="off">
+    <div><b id="d">0</b><small>Hari</small></div>
+    <div><b id="h">0</b><small>Jam</small></div>
+    <div><b id="m">0</b><small>Menit</small></div>
+    <div><b id="s">0</b><small>Detik</small></div>
+  </div>
+</div></section>
+
+<!-- ACARA -->
+<style>
+.acara{padding:72px 0}
+.acara .head{text-align:center;margin-bottom:34px}
+.acara h2{font-size:44px;margin-top:10px}
+.kartu{background:var(--card);border:1px solid var(--line);padding:30px 24px;text-align:center;margin-bottom:18px;position:relative}
+.kartu::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);pointer-events:none}
+.kartu h3{font-size:38px;color:var(--gold-soft)}
+.kartu .jam{color:var(--gold);font-weight:600;letter-spacing:.08em;margin:6px 0 14px;font-size:14px}
+.kartu p{color:var(--muted);font-size:15px}
+.kartu .tempat{color:var(--ink);font-weight:600;margin-top:12px}
+.kartu .btn{margin-top:18px;background:transparent;color:var(--gold-soft);border:1px solid var(--gold)}
+</style>
+<section class="acara"><div class="wrap">
+  <div class="head"><p class="eyebrow">Rangkaian Acara</p><h2>Waktu dan tempat</h2></div>
+  <article class="kartu">
+    <h3>Akad Nikah</h3>
+    <p class="jam">SABTU, 20 FEBRUARI 2027 · 08.00 WIB</p>
+    <p class="tempat">Masjid Al-Hikmah</p>
+    <p>Jl. Melati No. 12, Kota Contoh</p>
+    <a class="btn" href="https://www.google.com/maps" target="_blank" rel="noopener">Lihat Peta</a>
+  </article>
+  <article class="kartu">
+    <h3>Resepsi</h3>
+    <p class="jam">SABTU, 20 FEBRUARI 2027 · 11.00 – 14.00 WIB</p>
+    <p class="tempat">Gedung Serbaguna Anggrek</p>
+    <p>Jl. Kenanga No. 45, Kota Contoh</p>
+    <a class="btn" href="https://www.google.com/maps" target="_blank" rel="noopener">Lihat Peta</a>
+  </article>
+</div></section>
+
+<!-- PERJALANAN -->
+<style>
+.cerita{padding:72px 0}
+.cerita .head{text-align:center;margin-bottom:36px}
+.cerita h2{font-size:44px;margin:10px 0 8px}
+.cerita .head p{color:var(--muted);font-size:14px}
+.tl{list-style:none;padding:0;margin:0;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl li{position:relative;padding:0 0 34px 38px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.tl time{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.tl h3{font-size:34px;color:var(--gold-soft);margin:2px 0 4px}
+.tl p{color:var(--muted);font-size:15px}
+</style>
+<section class="cerita"><div class="wrap">
+  <div class="head"><p class="eyebrow">Perjalanan Cinta</p><h2>Cerita kami berdua</h2><p>Cerita di bawah masih contoh, akan diganti dengan kisah asli.</p></div>
+  <ol class="tl">
+    <li><time>2019</time><h3>Pertama bertemu</h3><p>Kami dipertemukan lewat teman bersama. Obrolan singkat hari itu ternyata jadi awal segalanya.</p></li>
+    <li><time>2021</time><h3>Mulai dekat</h3><p>Dari sering bertukar kabar, kami sadar bahwa nyaman bersama adalah hal yang tidak ingin kami lepaskan.</p></li>
+    <li><time>2025</time><h3>Lamaran</h3><p>Dengan restu keluarga, Ryan melamar Vanessa dan kami sepakat melangkah ke jenjang yang lebih serius.</p></li>
+    <li><time>20 Februari 2027</time><h3>Hari pernikahan</h3><p>Kami akan menyatukan dua keluarga dan memulai hidup baru. Doa dan kehadiran Anda sangat berarti bagi kami.</p></li>
+  </ol>
+</div></section>
+
+<!-- AMPLOP DIGITAL -->
+<style>
+.amplop{background:var(--green);color:var(--paper);padding:64px 0;text-align:center}
+.amplop h2{font-size:42px;margin:10px 0 12px}
+.amplop p{opacity:.85;font-size:15px;max-width:42ch;margin:0 auto 24px}
+.rek{border:1px solid var(--line);padding:20px;margin-bottom:14px}
+.rek small{opacity:.75;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.rek b{display:block;font:400 24px var(--serif);letter-spacing:.06em;margin:4px 0;font-variant-numeric:tabular-nums}
+.rek span{display:block;font-size:14px;opacity:.9;margin-bottom:12px}
+.rek .btn{padding:8px 20px}
+</style>
+<section class="amplop"><div class="wrap">
+  <p class="eyebrow">Tanda Kasih</p>
+  <h2>Amplop digital</h2>
+  <p>Kehadiran dan doa Anda sudah menjadi hadiah terbaik. Bila ingin memberi tanda kasih, dapat melalui rekening berikut.</p>
+  <div class="rek"><small>Bank BCA</small><b id="rek1">1234567890</b><span>a.n. Ryan Danovan</span><button class="btn" data-copy="rek1">Salin nomor</button></div>
+  <div class="rek"><small>Bank Mandiri</small><b id="rek2">0987654321</b><span>a.n. Vanessa Kang</span><button class="btn" data-copy="rek2">Salin nomor</button></div>
+</div></section>
+
+<!-- PENUTUP -->
+<style>
+.tutup{padding:72px 0 90px;text-align:center}
+.tutup p{color:var(--muted);max-width:44ch;margin:14px auto 0}
+.tutup h2{font-size:clamp(42px,13vw,68px);margin-top:22px;line-height:1.2;white-space:nowrap}
+.tutup h2 span{display:inline;font-size:.7em;margin:0 .5em}
+.tutup h2 span::before,.tutup h2 span::after{display:none}
+.tutup h2 span i{display:inline;transform:none}
+.tutup small{display:block;margin-top:34px;font-size:12px;letter-spacing:.2em;color:var(--gold)}
+</style>
+<footer class="tutup"><div class="wrap">
+  <p class="eyebrow">Wassalamu'alaikum Wr. Wb.</p>
+  <p>Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+  <h2 class="nama">Ryan<span><i>&amp;</i></span>Vanessa</h2>
+  <small>#RyanVanessa2027</small>
+</div></footer>
+
+<script>
+// Nama tamu dari alamat, contoh: ...#Budi-Santoso
+(function(){
+  var h=decodeURIComponent((location.hash||"").slice(1)).replace(/-/g," ");
+  if(h && !/^(mempelai|atas)$/.test(h)) document.getElementById("tamu").textContent=h;
+})();
+// Hitung mundur ke akad nikah
+var target=new Date("2027-02-20T08:00:00+07:00").getTime();
+function tick(){
+  var t=Math.max(0,target-Date.now());
+  var v=[Math.floor(t/864e5),Math.floor(t%864e5/36e5),Math.floor(t%36e5/6e4),Math.floor(t%6e4/1e3)];
+  ["d","h","m","s"].forEach(function(id,i){document.getElementById(id).textContent=v[i]});
+}
+tick();setInterval(tick,1000);
+// Salin nomor rekening
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var txt=document.getElementById(btn.dataset.copy).textContent;
+    try{navigator.clipboard.writeText(txt).then(function(){btn.textContent="Tersalin"},function(){btn.textContent=txt})}
+    catch(e){btn.textContent=txt}
+    setTimeout(function(){btn.textContent="Salin nomor"},2000);
+  });
+});
+
+// Musik latar: file lagu yang diputar berulang
+var Musik=(function(){
+  var audio=new Audio("lagu.mp3");
+  audio.loop=true;audio.preload="auto";audio.volume=0.8;
+  var on=false;
+  function ui(){
+    var b=document.getElementById("musik");
+    b.classList.toggle("on",on);
+    b.setAttribute("aria-label",on?"Jeda musik":"Putar musik");
+  }
+  function play(){
+    try{
+      var p=audio.play();
+      on=true;ui();
+      if(p&&p.catch)p.catch(function(){on=false;ui()});
+    }catch(e){on=false;ui()}
+  }
+  function pause(){audio.pause();on=false;ui()}
+  return {play:play,pause:pause,toggle:function(){on?pause():play()},get on(){return on}};
+})();
+var userPaused=false;
+document.getElementById("musik").addEventListener("click",function(e){
+  e.stopPropagation();
+  userPaused=Musik.on;
+  Musik.toggle();
+});
+// Putar otomatis saat dibuka. Browser memblokir suara sebelum ada sentuhan,
+// jadi bila diblokir, musik mulai pada sentuhan/klik pertama di halaman.
+Musik.play();
+["pointerdown","touchstart","keydown"].forEach(function(ev){
+  window.addEventListener(ev,function once(e){
+    if(e.target.closest&&e.target.closest("#musik"))return;
+    if(!userPaused)Musik.play();
+    ["pointerdown","touchstart","keydown"].forEach(function(x){window.removeEventListener(x,once)});
+  },{passive:true});
+});
+</script>
+</body>
+</html>
