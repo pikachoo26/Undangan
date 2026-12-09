@@ -27,7 +27,7 @@ a{color:inherit}
 .nama{color:#d3b778;padding:0 .08em}
 </style>
 </head>
-<body>
+<body class="locked">
 
 
 <style>
@@ -45,7 +45,9 @@ a{color:inherit}
 
 <!-- COVER -->
 <style>
-.cover{background:var(--green);color:var(--paper);text-align:center;padding:96px 0 72px;position:relative;overflow:hidden}
+.cover{background:var(--green);color:var(--paper);text-align:center;padding:72px 0;position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.cover .wrap{width:100%}
+body.locked{overflow:hidden;height:100%}
 .cover::before,.cover::after{content:"";position:absolute;width:340px;height:340px;border:1px solid var(--line);border-radius:50%}
 .cover::before{top:-170px;left:-120px}.cover::after{bottom:-190px;right:-130px;width:420px;height:420px}
 .cover .wrap{position:relative;z-index:1}
@@ -277,16 +279,17 @@ document.getElementById("musik").addEventListener("click",function(e){
   userPaused=Musik.on;
   Musik.toggle();
 });
-// Putar otomatis saat dibuka. Browser memblokir suara sebelum ada sentuhan,
-// jadi bila diblokir, musik mulai pada sentuhan/klik pertama di halaman.
-Musik.play();
-["pointerdown","touchstart","keydown"].forEach(function(ev){
-  window.addEventListener(ev,function once(e){
-    if(e.target.closest&&e.target.closest("#musik"))return;
-    if(!userPaused)Musik.play();
-    ["pointerdown","touchstart","keydown"].forEach(function(x){window.removeEventListener(x,once)});
-  },{passive:true});
+// Halaman terkunci di cover. Ketukan pada "Buka Undangan" membuka halaman
+// sekaligus memutar lagu (browser hanya mengizinkan suara setelah ada ketukan).
+document.getElementById("buka").addEventListener("click",function(e){
+  e.preventDefault();
+  document.body.classList.remove("locked");
+  if(!userPaused)Musik.play();
+  var t=document.getElementById("mempelai");
+  setTimeout(function(){t.scrollIntoView({behavior:"smooth"})},60);
 });
+// Coba putar otomatis saat dibuka (berhasil di browser yang mengizinkan)
+Musik.play();
 </script>
 </body>
 </html>
