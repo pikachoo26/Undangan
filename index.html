@@ -70,20 +70,21 @@ body.locked{overflow:hidden;height:100%}
     <div class="to">
       <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
       <b id="tamu">Nama Tamu</b>
-      <a class="btn" id="buka" href="#mempelai">Buka Undangan</a>
+      <a class="btn" id="buka" href="#pembukaan">Buka Undangan</a>
     </div>
   </div>
 </header>
 
 <!-- SALAM + AYAT -->
 <style>
-.salam{padding:72px 0;text-align:center}
+.salam{padding:72px 0;text-align:center;min-height:100vh;min-height:100svh;display:flex;align-items:center}
+.salam .wrap{width:100%}
 .salam h2{font-size:42px;margin-bottom:14px}
 .salam p{color:var(--muted);max-width:46ch;margin:0 auto 14px}
 .salam .ayat{font:italic 400 19px/1.6 var(--serif);color:var(--gold-soft);margin:28px auto 4px;max-width:34ch}
 .salam cite{font-size:13px;color:var(--gold);font-style:normal;letter-spacing:.1em}
 </style>
-<section class="salam"><div class="wrap">
+<section class="salam" id="pembukaan"><div class="wrap">
   <p class="eyebrow">Assalamu'alaikum Wr. Wb.</p>
   <h2 style="margin-top:12px">Dengan penuh syukur</h2>
   <p>Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada hari bahagia kami.</p>
@@ -285,8 +286,8 @@ document.getElementById("buka").addEventListener("click",function(e){
   e.preventDefault();
   document.body.classList.remove("locked");
   if(!userPaused)Musik.play();
-  var t=document.getElementById("mempelai");
-  setTimeout(function(){t.scrollIntoView({behavior:"smooth"})},60);
+  var t=document.getElementById("pembukaan");
+  setTimeout(function(){t.scrollIntoView({behavior:"smooth",block:"start"})},60);
 });
 // Coba putar otomatis saat dibuka (berhasil di browser yang mengizinkan)
 Musik.play();
